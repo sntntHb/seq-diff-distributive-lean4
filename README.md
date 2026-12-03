@@ -1,5 +1,7 @@
 # Complete Classification of Arithmetic-Progression Sequentially `r`-Differential Distributive Lattices (`ARXM-30092` Problem 44)
 
+[![Verify Lean 4](https://github.com/sntntHb/seq-diff-distributive-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/seq-diff-distributive-lean4/actions/workflows/verify.yml)
+
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24767108.svg)](https://doi.org/10.5281/zenodo.24767108)
 [![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24767109.svg)](https://doi.org/10.5281/zenodo.24767109)
