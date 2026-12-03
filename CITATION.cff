@@ -8,6 +8,14 @@ authors:
     family-names: sntntHb
 version: 1.0.0
 date-released: 2026-12-03
+doi: 10.5281/zenodo.24767108
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24767108
+    description: Zenodo Concept DOI (all versions)
+  - type: doi
+    value: 10.5281/zenodo.24767109
+    description: Zenodo Version DOI (v1.0.0)
 license: MIT
 repository-code: "https://github.com/sntntHb/seq-diff-distributive-lean4"
 url: "https://github.com/sntntHb/seq-diff-distributive-lean4"

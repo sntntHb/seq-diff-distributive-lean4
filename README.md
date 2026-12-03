@@ -1,6 +1,9 @@
 # Complete Classification of Arithmetic-Progression Sequentially `r`-Differential Distributive Lattices (`ARXM-30092` Problem 44)
 
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24767108.svg)](https://doi.org/10.5281/zenodo.24767108)
+[![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24767109.svg)](https://doi.org/10.5281/zenodo.24767109)
+[![unsolved-science PR #4088](https://img.shields.io/badge/unsolved--science-PR%20%234088-informational.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4088)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 This repository resolves **Problem 44** of Dale R. Worley's *On the combinatorics of tableaux -- A notebook of open problems* ([arXiv:2509.25446v3](https://arxiv.org/abs/2509.25446v3), April 2026), originally posed by Richard P. Stanley (*Variations on differential posets*, 1990, Section 2 & Example 2.5), backed by a standalone pure Lean 4 (`v4.36.0`) core formalization and exhaustive pure-stdlib verification.
