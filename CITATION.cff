@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or proof, please cite it as below."
+title: "Complete Classification of Arithmetic-Progression Sequentially r-Differential Distributive Lattices (ARXM-30092 Problem 44)"
+type: software
+authors:
+  - alias: sntntHb
+    name-particle: ""
+    family-names: sntntHb
+version: 1.0.0
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/sntntHb/seq-diff-distributive-lean4"
+url: "https://github.com/sntntHb/seq-diff-distributive-lean4"
+keywords:
+  - differential posets
+  - sequentially differential posets
+  - distributive lattices
+  - Lean 4

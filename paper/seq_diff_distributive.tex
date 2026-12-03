@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\cov}{\operatorname{cov}}
+
+\title{Complete Classification of Sequentially $\mathbf{r}$-Differential Distributive Lattices with Arithmetic-Progression $\mathbf{r}$-Vectors}
+\author{sntntHb}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Problem~44 of Worley (\emph{On the combinatorics of tableaux --- A notebook of open problems}, \texttt{arXiv:2509.25446v3}, April 2026), originally posed by Stanley (\emph{Variations on differential posets}, 1990, Section~2 \& Example~2.5). Using an exact covering-count step identity for order ideals $I \in J_{\mathrm{fin}}(Q)$ together with a canonical rank-$4$ obstruction, we prove that every non-empty finitary distributive lattice $J_{\mathrm{fin}}(Q)$ that is sequentially $\mathbf{r}$-differential with an arithmetic-progression vector $r_k = r_0 + k\Delta$ satisfies $-2 \le \Delta \le 0$. Whenever $\Delta < 0$, $Q$ must be finite, $\Delta \in \{-2, -1\}$, and $J_{\mathrm{fin}}(Q)$ is isomorphic either to the Boolean lattice $C_2^m = B_m$ ($\Delta = -2$) or to $C_3^m$ ($\Delta = -1$), where $m = r_0 = |\min(Q)| \ge 1$ (alongside the rank-$0$ lattice $C_1$ for $Q = \emptyset$). No other finite arithmetic-progression distributive differential posets exist, even under the strict-interior relaxation $0 \le k \le N-1$. We also record $\Delta = 0$ ($J_{\mathrm{fin}}(Q) \cong \mathbb{Y}^{r_0}$) and full proofs of Cartesian product closure and its converse. Every step is formalized in pure Lean~4 (\texttt{v4.36.0}, 620 declarations, zero external imports) and verified exhaustively across all non-isomorphic posets of size $|Q| \le 7$.
+\end{abstract}
+
+\section{Problem Statement and Literature Context}
+
+Let $P$ be a locally finite graded poset with unique minimum $\hat{0}$ and rank function $\rho : P \to \mathbb{Z}_{\ge 0}$, $P_k = \{x \in P : \rho(x) = k\}$. Write $C^+(x) = \{y \in P : y \gtrdot x\}$ and $C^-(x) = \{y \in P : x \gtrdot y\}$. Following Stanley~\cite[Def.~2.1]{Stanley1990}, $P$ is \textbf{sequentially $\mathbf{r}$-differential} for $\mathbf{r} = (r_0, r_1, \dots) \in \mathbb{Z}^{\mathbb{N}}$ if: (S1) $P$ is locally finite, graded, and has a $\hat{0}$; (S2) $|C^-(x) \cap C^-(y)| = |C^+(x) \cap C^+(y)|$ for all $x \neq y$ in $P$; and (S3) $|C^+(x)| - |C^-(x)| = r_k$ for all $k \ge 0$ and $x \in P_k$.
+
+Problem~44 in~\cite{Worley2026} (citing~\cite[Sec.~2 \& Exam.~2.5]{Stanley1990}) asks:
+\begin{quote}
+Do there exist any finite distributive differential posets with $\mathbf{r}$-vectors that are arithmetic progressions other than the cartesian exponentials of the $2$- and $3$-element chains? Can the cases with $\Delta < 0$ be fully classified?
+\end{quote}
+Auditing Stanley~(1990, 2012), Fomin~(1994), Farley~(2000, 2003), Lewis~(2007), Byrnes~(2012), Miller~(2013), and Worley~(2025--2026) shows no prior proof of Problem~44 exists.
+
+\section{Covering-Count Step Identity}
+
+By Birkhoff's theorem, every finitary distributive lattice is $L \cong J_{\mathrm{fin}}(Q)$ for a poset $Q$ with finite principal ideals $\Lambda_x = \{y \in Q : y \le x\}$. The rank of $I \in J_{\mathrm{fin}}(Q)$ is $|I|$, $c^+(I) := |C^+(I)| = |\min(Q \setminus I)|$, $c^-(I) := |C^-(I)| = |\max(I)|$, and (S2) holds automatically.
+
+\begin{theorem}[Step Identity]\label{thm:step}
+Let $I \in J_{\mathrm{fin}}(Q)$ and $x \in \min(Q \setminus I)$ (with $c^+(I), c^+(I \cup \{x\}) < \infty$). Set $I' = I \cup \{x\}$ and
+\[
+A(I, x) = \{y \in Q \setminus I' : y \gtrdot x \text{ and } \forall z < y,\; z \in I'\}, \qquad B(I, x) = \{z \in \max(I) : z < x\}.
+\]
+Then
+\[
+\big(c^+(I') - c^-(I')\big) - \big(c^+(I) - c^-(I)\big) = |A(I, x)| + |B(I, x)| - 2.
+\]
+\end{theorem}
+
+\begin{proof}
+Because $x \in \min(Q \setminus I)$ is deleted from $\min(Q \setminus I)$ while any element $y \in \min(Q \setminus I') \setminus \min(Q \setminus I)$ must satisfy $x < y$ and therefore $y \gtrdot x$ (otherwise an intermediate $x < w < y$ would satisfy $w \notin I'$), we have $\min(Q \setminus I') \setminus \min(Q \setminus I) = A(I, x)$ and $\min(Q \setminus I) \setminus \min(Q \setminus I') = \{x\}$, so $c^+(I') = c^+(I) + |A(I, x)| - 1$. Dually, $x \in \max(I')$ and for $z \in I$ we have $z \in \max(I') \iff z \in \max(I) \land \neg(z < x)$, so $\max(I') = (\max(I) \setminus B(I, x)) \sqcup \{x\}$ and $c^-(I') = c^-(I) + 1 - |B(I, x)|$. Subtracting completes the proof.
+\end{proof}
+
+\section{Universal Step Bounds: $-2 \le \Delta \le 0$}
+
+\begin{theorem}[Lower bound $\Delta \ge -2$]\label{thm:lower}
+If $Q \neq \emptyset$ and $J_{\mathrm{fin}}(Q)$ is sequentially $\mathbf{r}$-differential with $r_k = r_0 + k\Delta$ for all occupied ranks $0 \le k \le N$ (or $k \ge 0$, or under the strict-interior condition $0 \le k \le N-1$ when $|Q| = N \ge 2$), then $\Delta \ge -2$.
+\end{theorem}
+\begin{proof}
+Pick $x \in \min(Q)$ and apply Theorem~\ref{thm:step} to $I = \emptyset$. Since $B(\emptyset, x) = \emptyset$, $\Delta = r_1 - r_0 = |A(\emptyset, x)| - 2 \ge -2$.
+\end{proof}
+
+\begin{theorem}[Upper bound $\Delta \le 0$ and rank-$4$ obstruction]\label{thm:upper}
+\begin{enumerate}
+\item If $Q$ is finite of size $N \ge 1$ under full-rank AP (or $N \ge 2$ under strict-interior AP), then $\Delta < 0$, hence $\Delta \in \{-2, -1\}$.
+\item If $Q \neq \emptyset$ is any finitary poset with $J_{\mathrm{fin}}(Q)$ sequentially $\mathbf{r}$-differential and $r_k = r_0 + k\Delta$ for $0 \le k \le 4$, then $\Delta \le 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1): $r_0 = |\min(Q)| \ge 1$, whereas $r_N = -|\max(Q)| \le -1$ (full rank) and for $N \ge 2$ and $y \in \max(Q)$, $I = Q \setminus \{y\}$ has rank $N-1 \ge 1$, $c^+(I) = 1$, $c^-(I) \ge 1$, so $r_{N-1} \le 0 < r_0$. Either way $\Delta < 0$.
+
+For~(2): Suppose $\Delta \ge 1$. Pick $x \in \min(Q)$ and set $I_1 = \{x\}$. By Theorem~\ref{thm:step}, $|A(\emptyset, x)| = \Delta + 2 \ge 3$, so pick distinct $y_1, y_2, y_3 \in A(\emptyset, x)$. Each satisfies $\Lambda_{y_i} = \{x, y_i\}$, so $\{y_1, y_2, y_3\}$ is an antichain and each $y_i \in \min(Q \setminus I_1)$. For each $i$, $B(I_1, y_i) = \{x\}$, giving $|A(I_1, y_i)| = \Delta + 1$. For $1 \le i < j \le 3$, putting $I_i = \{x, y_i\}$, we have $B(I_i, y_j) = \emptyset$ and hence $|A(I_i, y_j)| = \Delta + 2$. Since $A(I_1, y_j) \subseteq A(I_i, y_j)$, there exists $w_{ij} \in A(I_i, y_j) \setminus A(I_1, y_j)$, forcing $y_i < w_{ij}$, $y_j < w_{ij}$, and $\Lambda_{w_{ij}} = \{x, y_i, y_j, w_{ij}\}$. Thus $w_{12}, w_{13}, w_{23}$ are distinct and lie in $\min(Q \setminus I_4)$ for $I_4 = \{x, y_1, y_2, y_3\}$. Now $\max(I_4) = \{y_1, y_2, y_3\}$ gives $c^-(I_4) = 3$, whereas $\min(Q \setminus I_4)$ contains six pairwise disjoint subsets (separated by principal-ideal sizes $1,2,3,4$ and unique elements $y_t$ below elements of $A(I_1, y_t)$): $\min(Q) \setminus \{x\}$ ($r_0 - 1$), $A(\emptyset, x) \setminus \{y_1,y_2,y_3\}$ ($\Delta - 1$), $A(I_1, y_1), A(I_1, y_2), A(I_1, y_3)$ (each $\Delta + 1$), and $\{w_{12}, w_{13}, w_{23}\}$ ($3$). Hence $c^+(I_4) \ge r_0 + 4\Delta + 4$, so $r_4 = c^+(I_4) - c^-(I_4) \ge r_0 + 4\Delta + 1 > r_4$, a contradiction.
+\end{proof}
+
+\section{Complete Classification for $\Delta < 0$}
+
+\begin{theorem}[Main Classification]\label{thm:class}
+Let $L = J_{\mathrm{fin}}(Q)$ be a non-empty ($Q \neq \emptyset$) sequentially $\mathbf{r}$-differential finitary distributive lattice whose $\mathbf{r}$-vector satisfies $r_k = r_0 + k\Delta$ with $\Delta < 0$ (either for all $k \ge 0$, or for all $0 \le k \le N$ when $|Q| = N \ge 1$, or for $0 \le k \le N-1$ when $|Q| = N \ge 2$). Then $Q$ must be finite, $\Delta \in \{-2, -1\}$, and:
+\begin{enumerate}
+\item If $\Delta = -2$, then $Q$ is a finite antichain of size $m = r_0 \ge 1$, $L \cong C_2^m = B_m$, and $r_k = m - 2k$ for all $0 \le k \le m$.
+\item If $\Delta = -1$, then $Q$ is a finite disjoint union of $m = r_0 \ge 1$ copies of the $2$-element chain $\mathbf{2}$, $L \cong C_3^m$, and $r_k = m - k$ for all $0 \le k \le 2m$.
+\end{enumerate}
+Conversely, $C_1$ ($Q = \emptyset$), $C_2^m$ ($m \ge 1$), and $C_3^m$ ($m \ge 1$) are all finite AP distributive differential lattices. Moreover, for $\Delta = 0$ and $Q \neq \emptyset$, $Q$ is infinite and $L \cong \mathbb{Y}^{r_0}$.
+\end{theorem}
+
+\begin{proof}
+If $\Delta = -2$ and all ranks lie in the AP, any $u < v$ in $Q$ refines to $z \lessdot v$; then $I_v := \Lambda_v \setminus \{v\}$ gives $|A(I_v, v)| + |B(I_v, v)| = 0$, contradicting $z \in B(I_v, v)$. Thus $Q$ is an antichain of finite size $|\min(Q)| = r_0 = m$ and $L \cong C_2^m$. Under the strict-interior relaxation for $N \ge 2$, the same argument prevents lower covers for every $v \neq \hat{1}_Q$, and if a unique maximum $\hat{1}_Q$ existed then $I = Q \setminus \{\hat{1}_Q\}$ would have $r_{N-1} = 2 - N \neq 1 - N$, contradiction.
+
+If $\Delta = -1$ and all ranks lie in the AP (or finite $Q$ has no unique maximum), applying Theorem~\ref{thm:step} to $I_x = \Lambda_x \setminus \{x\}$ gives $|A(I_x, x)| + |\cov^-(x)| = 1$ for every $x \in Q$, hence $|\cov^-(x)| \le 1$. If $y \gtrdot x$ and $z < y$, refining $z < y$ to $z \le w \lessdot y$ forces $w = x$ by $|\cov^-(y)| \le 1$, so $z \in I_x \cup \{x\}$; thus $A(I_x, x) = \cov^+(x)$ and $|\cov^+(x)| + |\cov^-(x)| = 1$ for every $x \in Q$. Every $x \in Q$ therefore has either $(\cov^-, \cov^+) = (0, 1)$ or $(1, 0)$, partitioning $Q$ into $m = |\min(Q)| = r_0$ disjoint $2$-element chains $\mathbf{2}$, giving $L \cong C_3^m$. Under strict-interior AP for finite $Q$ of size $N \ge 3$ with unique maximum $\hat{1}_Q$, applying this on $Q' = Q \setminus \{\hat{1}_Q\}$ decomposes $Q'$ into $a$ copies of $\mathbf{2}$ and $b$ isolated points with $r_0 = a + b = |\max(Q')|$; evaluating $I = Q'$ gives $1 - r_0 = r_{N-1} = r_0 - (N - 1)$, forcing $b = 1$, $a \ge 1$, and evaluating $(\emptyset, w)$ on the unique isolated point $w$ yields $r_1 - r_0 = -2 \neq -1$, contradiction (while $N = 2$ with $\hat{1}_Q$ is $Q = \mathbf{2}$, $L \cong C_3^1$).
+\end{proof}
+
+\section{Cartesian Products and Machine Verification}
+
+Cartesian product closure ($P \times Q$ is $(r_0+s_0 + k\Delta)$-differential whenever $P, Q$ have APs with common $\Delta$) and its converse (if $P, Q$ have ranks $0,1$ and $P \times Q$ is sequentially differential then $r, s, t$ are APs with common $\Delta = r_1 - r_0 = s_1 - s_0$) follow from $|C^+_{P\times Q}(x,y)| - |C^-_{P\times Q}(x,y)| = r_{\rho_P(x)} + s_{\rho_Q(y)}$ and checking (S2) on product covers.
+
+The entire proof is formalized in \texttt{SeqDiffDistributive.lean} (3,489 lines, 620 declarations in pure Lean~4 \texttt{v4.36.0} core, zero external imports, standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only), and independently checked in \texttt{verify\_all.py} across all 2,451 non-isomorphic posets of size $0 \le n \le 7$ (103,656 step triples) plus $C_2^m$ ($m \le 12$), $C_3^m$ ($m \le 8$), the rank-4 obstruction, and 64 poset products.
+
+\begin{thebibliography}{9}
+\bibitem{Stanley1990} R.~P.~Stanley, \emph{Variations on differential posets}, Invariant Theory and Tableaux, IMA Vol.\ Math.\ Appl.\ \textbf{19}, Springer, 1990, 145--165.
+\bibitem{Worley2026} D.~R.~Worley, \emph{On the combinatorics of tableaux --- A notebook of open problems}, Version 3, \texttt{arXiv:2509.25446v3}, April 2026.
+\end{thebibliography}
+
+\end{document}

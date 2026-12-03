@@ -1,0 +1,22 @@
+{
+  "title": "Complete Classification of Arithmetic-Progression Sequentially r-Differential Distributive Lattices (ARXM-30092 Problem 44)",
+  "description": "Complete resolution and pure Lean 4 (v4.36.0) formalization (620 declarations) of Problem 44 in Stanley ('Variations on differential posets', 1990, Section 2 & Example 2.5) and Worley ('On the combinatorics of tableaux -- A notebook of open problems', arXiv:2509.25446v3): proves that every non-empty arithmetic-progression sequentially r-differential finitary distributive lattice J_fin(Q) satisfies -2 <= Delta <= 0 via an exact covering-count step identity and rank-4 obstruction, forces finiteness for Delta < 0, and classifies all Delta < 0 cases completely into C_1, C_2^m (Delta = -2), and C_3^m (Delta = -1) under both full-rank and strict-interior conventions, alongside Delta = 0 (Y^{r_0}) and Cartesian product closure/converse.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "sntntHb",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "differential posets",
+    "sequentially differential posets",
+    "distributive lattices",
+    "Young's lattice",
+    "algebraic combinatorics",
+    "Birkhoff representation theorem",
+    "Lean 4"
+  ],
+  "notes": "Standalone Lean 4 (v4.36.0) core formalization (zero external imports) and exhaustive poset verification (up to n=7) solving ARXM-30092 Problem 44."
+}
